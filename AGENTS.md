@@ -54,7 +54,7 @@ Use bunx cap sync ios or bunx cap sync android for native shells.
 
 - Android uses com.android.installreferrer:installreferrer and must close the client connection after each request.
 - iOS cannot read a generic App Store referrer. Use Apple AdServices attribution tokens and optional Apple attribution lookup.
-- Keep GetReferrer as a compatibility alias for users migrating from cap-play-install-referrer.
+- `GetReferrer` (the cap-play-install-referrer alias) was removed in v9; use `getReferrer`.
 - Web should reject install referrer reads because no browser equivalent exists.
 
 ## API Documentation

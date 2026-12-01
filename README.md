@@ -34,12 +34,11 @@ We build, improve and fix our plugins with heavy use of AI, so issues usually ge
 - **Android**: reads the Google Play Install Referrer, including the referrer string and timestamps.
 - **iOS**: returns an Apple AdServices attribution token.
 - **Apple Search Ads**: set `fetchAppleAttribution` to also fetch Apple's attribution payload.
-- **Drop-in alias**: `GetReferrer()` for code written for older referrer plugins.
 - **Platforms**: iOS and Android. Not available on web.
 
 Capacitor plugin for install attribution. Android reads Google Play Install Referrer, and iOS uses Apple AdServices attribution tokens with optional Apple Search Ads attribution lookup.
 
-Compatible with Capacitor 8.
+Compatible with Capacitor 9.
 
 ## Platform behavior
 
@@ -97,22 +96,35 @@ const result = await InstallReferrer.getReferrer({
 console.log(result.appleAttribution);
 ~~~
 
-GetReferrer() is also available as a deprecated compatibility alias for apps migrating from cap-play-install-referrer.
-
 ## Compatibility
 
 | Plugin version | Capacitor compatibility | Maintained |
 | -------------- | ----------------------- | ---------- |
-| v8.*.*         | v8.*.*                  | Yes        |
+| v9.*.* | v9.*.* | Yes |
+| v8.*.* | v8.*.* | On demand |
 | v7.*.*         | v7.*.*                  | On demand  |
 | v6.*.*         | v6.*.*                  | No         |
+
+## Migrating from v8 to v9
+
+v9 of `@capgo/capacitor-install-referrer` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
+
+```bash
+npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-install-referrer@^9.0.0
+npx cap sync
+```
+
+Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
+
+APIs that were deprecated in v8 are removed in v9:
+
+- `GetReferrer()` (the cap-play-install-referrer alias): use `getReferrer()`.
 
 ## API
 
 <docgen-index>
 
 * [`getReferrer(...)`](#getreferrer)
-* [`GetReferrer(...)`](#getreferrer)
 * [`getPluginVersion()`](#getpluginversion)
 * [Interfaces](#interfaces)
 
@@ -133,25 +145,6 @@ Returns native install attribution details.
 
 Android reads the Google Play Install Referrer API.
 iOS returns an Apple AdServices attribution token and can optionally fetch Apple's attribution payload.
-
-| Param         | Type                                                              |
-| ------------- | ----------------------------------------------------------------- |
-| **`options`** | <code><a href="#getreferreroptions">GetReferrerOptions</a></code> |
-
-**Returns:** <code>Promise&lt;<a href="#getreferrerresult">GetReferrerResult</a>&gt;</code>
-
-**Since:** 8.0.0
-
---------------------
-
-
-### GetReferrer(...)
-
-```typescript
-GetReferrer(options?: GetReferrerOptions | undefined) => Promise<GetReferrerResult>
-```
-
-Backward-compatible alias for plugins inspired by cap-play-install-referrer.
 
 | Param         | Type                                                              |
 | ------------- | ----------------------------------------------------------------- |

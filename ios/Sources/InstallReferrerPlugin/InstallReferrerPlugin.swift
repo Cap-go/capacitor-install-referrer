@@ -7,17 +7,12 @@ public class InstallReferrerPlugin: CAPPlugin, CAPBridgedPlugin {
     public let jsName = "InstallReferrer"
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "getReferrer", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "GetReferrer", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "getPluginVersion", returnType: CAPPluginReturnPromise)
     ]
 
     private let implementation = InstallReferrer()
 
     @objc func getReferrer(_ call: CAPPluginCall) {
-        resolveReferrer(call)
-    }
-
-    @objc func GetReferrer(_ call: CAPPluginCall) {
         resolveReferrer(call)
     }
 

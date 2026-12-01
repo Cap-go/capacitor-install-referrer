@@ -136,14 +136,6 @@ export interface InstallReferrerPlugin {
   getReferrer(options?: GetReferrerOptions): Promise<GetReferrerResult>;
 
   /**
-   * Backward-compatible alias for plugins inspired by cap-play-install-referrer.
-   *
-   * @deprecated Use getReferrer.
-   * @since 8.0.0
-   */
-  GetReferrer(options?: GetReferrerOptions): Promise<GetReferrerResult>;
-
-  /**
    * Returns the platform implementation version marker.
    *
    * @since 8.0.0
