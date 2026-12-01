@@ -31,11 +31,6 @@ public class InstallReferrerPlugin extends Plugin {
     }
 
     @PluginMethod
-    public void GetReferrer(PluginCall call) {
-        getReferrer(call);
-    }
-
-    @PluginMethod
     public void getPluginVersion(PluginCall call) {
         JSObject ret = new JSObject();
         ret.put("version", implementation.getPluginVersion());

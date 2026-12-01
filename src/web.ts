@@ -7,10 +7,6 @@ export class InstallReferrerWeb extends WebPlugin implements InstallReferrerPlug
     throw this.unavailable('Install referrer is only available on native iOS and Android.');
   }
 
-  async GetReferrer(): Promise<GetReferrerResult> {
-    return this.getReferrer();
-  }
-
   async getPluginVersion(): Promise<PluginVersionResult> {
     return {
       version: 'web',
