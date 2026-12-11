@@ -120,8 +120,6 @@ APIs that were deprecated in v8 are removed in v9:
 
 - `GetReferrer()` (the cap-play-install-referrer alias): use `getReferrer()`.
 
-## API
-
 <!-- capgo-related-plugins:start -->
 ## Related Capgo Plugins
 
@@ -132,6 +130,8 @@ This plugin is a focused, lightweight package. If you need a broader native feat
 - [`@capgo/capacitor-appsflyer`](https://github.com/Cap-go/capacitor-appsflyer) ([docs](https://capgo.app/docs/plugins/appsflyer/)) — Need more than Reading app install attribution / referrer metadata on Android (Google Play Install Referrer) and iOS (Apple AdServices)? `@capgo/capacitor-appsflyer` includes this plus Full AppsFlyer MMP analytics, OneLink deferred deep linking, cross-channel attribution, ad revenue/IAP validation, and partner sharing filters.
 
 <!-- capgo-related-plugins:end -->
+
+## API
 
 <docgen-index>
 
